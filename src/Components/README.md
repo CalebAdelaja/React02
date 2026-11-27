@@ -283,4 +283,163 @@ fieldset {
 
 .user-details > .description {
   text-align: left;
-}    
+}  
+
+# ChefClaude: 
+
+# Main.jsx(src > Component > Main.jsx)
+/// import { useState } from "react"
+import React from 'react'
+import Recipe from './Claude/Recipe'
+import Ingredients from './Claude/Ingredients'
+//import ProfileForm from './test'
+
+//This is the main component that will be rendered in the App.jsx file. This is the parent component that will hold the state of the ingredients and the recipeShown state. It will also hold the functions to add and remove ingredients and to show the recipe. The child components (Ingredients.jsx and Recipe.jsx) will be rendered inside this component. The child components will receive props from this component to display the ingredients and the recipe. The child components will also receive functions from this component to add and remove ingredients and to show the recipe.
+const Main = () => {
+    /* Refracturing code from using onSubmit to action  */
+    const[ingredients, setIngredients] = React.useState([]) //This is a state for the ingredient.
+    const[recipeShown, setRecipeShown] = React.useState(false) //This is a state for the recipe that will be displayed.
+    
+    function addIngredient(formData){
+        // console.log(formData)
+        const newIngredient = formData.get("ingredient") //This is to access the users data from the form, we are going to get it through the formData 
+        //console.log(newIngredient)
+        //Below we update the state of the ingredients from empty array [] and add whatever the user input in the form and add it to the empty array
+        setIngredients((prevIngredient) => {
+            return [...prevIngredient, newIngredient]
+        })
+    }
+
+    function removeIngredient(index){ //is the removeIngredient function pass as props to the child component (Ingredients.jsx). so when the user click on the remove button it will call this function and pass the index of the ingredient to be removed.
+        setIngredients((previousIngredients) => //This is to update the state of the ingredients by filtering out the ingredient that was removed.
+            previousIngredients.filter((_, ingredientIndex) => {//This is to filter out the ingredient that was removed by comparing the index of the ingredient to be removed with the index of the ingredient in the array.
+                return ingredientIndex !== index //This is to return all the ingredients that are not equal to the index of the ingredient to be removed.
+            })
+        )
+    }
+    
+    const handleRecipe = function() {
+        setRecipeShown((prevRecipeShown) => {
+            return !prevRecipeShown
+        })
+    }
+    
+  return (
+    <main>
+        {!recipeShown && <form className="add-ingredient-form" action={addIngredient} >
+            <label htmlFor="ingredient">
+                <input 
+                    type="text" 
+                    name="ingredient" 
+                    id="ingredient" 
+                    // defaultValue="Oregano"
+                    placeholder="Enter ingredients e.g pepper, salt" 
+                    
+                />
+            </label>
+            <button>Add Ingredient</button>
+        </form>}
+        {ingredients.length > 0 && <Ingredients 
+            ingredients = {ingredients} //Here i pass down the ingredients state to the child component (Ingredients.jsx) its already decalred here as <Ingredients />. This is to pass the ingredients state from the parent component (Main.jsx) to the child component (Ingredients.jsx) so that we can display the ingredients in the child component.
+            recipeShown = {recipeShown} //Here i pass down the recipeShown state to the child component (Ingredients.jsx) its already decalred here as <Ingredients />. This is to pass the recipeShown state from the parent component (Main.jsx) to the child component (Ingredients.jsx) so that we can conditionally render the remove button in the child component based on the recipeShown state.
+            handleRecipe = {handleRecipe} //Here we pass down the handleRecipe function to the child component (Ingredients.jsx) its already decalred here as <Ingredients />. WE pass the handleRecipe function from the parent component (Main.jsx) to the child component (Ingredients.jsx) so that we can call the handleRecipe function in the child component when the user click on the "Get a recipe" button. This is to pass the handleRecipe function from the parent component (Main.jsx) to the child component (Ingredients.jsx) so that we can call the handleRecipe function in the child component when the user click on the "Get a recipe" button.
+            removeIngredient = {removeIngredient} //Here we pass down the removeIngredient function to the child component (Ingredients.jsx) its already decalred here as <Ingredients />.This is to pass the removeIngredient function from the parent component (Main.jsx) to the child component (Ingredients.jsx) so that we can call the removeIngredient function in the child component when the user click on the "Remove" button. This is to pass the removeIngredient function from the parent component (Main.jsx) to the child component (Ingredients.jsx) so that we can call the removeIngredient function in the child component when the user click on the "Remove" button. We pass the removeIngredient function from the parent component (Main.jsx) to the child component (Ingredients.jsx) so that we can call the removeIngredient function in the child component when the user click on the "Remove" button.
+        />}
+
+        {recipeShown && <Recipe />}
+    </main>
+    
+  )
+}
+
+export default Main
+
+# ingredients.jsx
+import React from 'react'
+
+const Ingredients = (props) => {
+    console.log(props)
+    const mapIngredients = props.ingredients.map((ingre, index) => { //This is to map through the ingredients array and return a list item for each ingredient. we also pass the index of the ingredient to the removeIngredient function from the parent component (Main.jsx) so that we can remove the ingredient from the array. The index is used to identify which ingredient to remove from the array. The index is passed as an argument to the removeIngredient function when the user clicks on the "Remove" button. The removeIngredient function is defined in the parent component (Main.jsx) and is passed down to the child component (Ingredients.jsx) as a prop. When the user clicks on the "Remove" button, the removeIngredient function is called with the index of the ingredient to be removed as an argument. The removeIngredient function then updates the state of the ingredients array by filtering out the ingredient at the specified index.
+        console.log(`${ingre} - ${index} `)
+        return(
+            // <li key={ingre}>{ingre}</li>
+            <li key={index}>
+                <span>{ingre}</span>
+                {!props.recipeShown && <button
+                    className="remove-ingredient-button"
+                    type="button"
+                    onClick={() => props.removeIngredient(index)} //This is to call the removeIngredient function from the parent component (Main.jsx) and pass the index of the ingredient to be removed. We use an arrow function to pass the index of the ingredient to be removed to the removeIngredient function. This is because we cannot pass the index directly to the removeIngredient function because it will be called immediately when the component is rendered. We use an arrow function to create a new function that will be called when the button is clicked. This way we can pass the index of the ingredient to be removed to the removeIngredient function when the button is clicked. And we pass the index of the ingredient to be removed to the removeIngredient function when the button is clicked. This is to remove the ingredient from the list of ingredients when the user clicks on the "Remove" button.
+                    aria-label={`Remove ${ingre}`}
+                >
+                    Remove
+                </button>}
+            </li>
+        )
+    })
+  return (
+    <>
+    <section>
+        <h2>Ingredient on hand:</h2>
+        <ul className="ingredients-list" aria-live='polite'>
+            {mapIngredients}
+        </ul>
+        {props.ingredients.length >= 4 && <div className="get-recipe-container">
+            <div>
+                <h3>Ready for recipe?</h3>
+                <p>Generate a recipe from your list of ingredients.</p>
+            </div>
+            <button onClick={props.handleRecipe}>Get a recipe</button>
+        </div>}
+    </section>
+    </>
+  )
+}
+
+export default Ingredients
+
+# Rcipe.jsx
+import React from 'react'
+
+const Recipe = () => {
+    return (
+        <>
+            <section>
+                <h2>Chef claude Recommended:</h2>
+                <article className='suggested-recipe-container'>
+                    <p>Based on the ingredients you have available, I would recommend making a simple a delicious <strong> Beef Bolognese Pasta.</strong> Here is the recipe:</p>
+                    <h3>Beef Bolognese Pasta</h3>
+                    <strong>Ingredients:</strong>
+                    <ul>
+                        <li>1 lb. ground beef</li>
+                        <li>1 onion, diced</li>
+                        <li>3 cloves garlic, minced</li>
+                        <li>2 tablespoons tomato paste</li>
+                        <li>1 (28 oz) can crushed tomatoes</li>
+                        <li>1 cup beef broth</li>
+                        <li>1 teaspoon dried oregano</li>
+                        <li>1 teaspoon dried basil</li>
+                        <li>Salt and pepper to taste</li>
+                        <li>8 oz pasta of your choice (e.g., spaghetti, penne, or linguine)</li>
+                    </ul>
+                    <strong>Instructions:</strong>
+                    <ol>
+                        <li>Bring a large pot of salted water to a boil for the pasta.</li>
+                        <li>In a large skillet or Dutch oven, cook the ground beef over medium-high heat, breaking it up with a wooden spoon, until browned and cooked through, about 5-7 minutes.</li>
+                        <li>Add the diced onion and minced garlic to the skillet and cook for 2-3 minutes, until the onion is translucent.</li>
+                        <li>Stir in the tomato paste and cook for 1 minute.</li>
+                        <li>Add the crushed tomatoes, beef broth, oregano, and basil. Season with salt and pepper to taste</li>
+                        <li>Reduce the heat to low and let the sauce simmer for 15-20 minutes, stirring occasionally, to allow the flavors to meld.</li>
+                        <li>While the sauce is simmering, cook the pasta according to the package instructions. Drain the pasta and return it to the pot.</li>
+                        <li>Add the Bolognese sauce to the cooked pasta and toss to combine.</li>
+                        <li>Serve hot, garnished with additional fresh basil or grated Parmesan cheese if desired.</li>
+                    </ol>
+                </article>
+            </section>
+        </>
+    )
+}
+
+export default Recipe
+
+
+

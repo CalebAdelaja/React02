@@ -16,7 +16,7 @@ function ProfileForm() {
     If the user types "hello@gmail.com" into the email input:
     name = "email"
     value = "calebadelaja0@gmail.com" 
-    const { name, value } = e.target; is same way as writing const name = e.target; and const value = e.target; but you know this const {name, value} = e.target is a shorter way and clean but the thing you must use the actual property name remember, e.target is the input element. That element has properties such as name, value and other properties too. 
+    const { name, value } = e.target; is same way as writing const name = e.target; and const value = e.target; but you know this const {name, value} = e.target is a shorter way and clean but the thing is you must use the actual property name remember, e.target is the input element. That element has properties such as name, value and other properties too. 
     */
     console.log(name)//firstName
     console.log(value)// Display whatever user enter to the inputs
