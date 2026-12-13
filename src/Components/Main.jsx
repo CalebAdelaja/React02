@@ -17,8 +17,8 @@ const Main = () => {
     // console.log(buttonRef)
     console.log(recipeSection)
     React.useEffect(() => {
-        if(recipe != "" && recipeSection.current != null){
-            recipeSection.current.scrollIntoView()
+        if(recipe !== "" && recipeSection.current !== null){
+            recipeSection.current.scrollIntoView({ behavior: "smooth" })
         }
         
     }, [recipe])
