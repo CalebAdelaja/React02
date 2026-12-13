@@ -24,7 +24,7 @@ function ProfileForm() {
     setFormData({
       ...formData,//This is spread operator(...) copies the existing properties fron the current state formData into a new objects
        
-      [name]: value /* The square bracket[name] tells Javascript to use the VALUE stored inside the NAME variable here: 
+      [name]: value /* The square bracket[name] tells Javascript to use the VALUE stored inside the name variable here: 
       const { name, value } = e.target; as the property name of value 
       Therefore if name = "firstName" so 
       [name]: value will be firstName: value 

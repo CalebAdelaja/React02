@@ -27,7 +27,7 @@ const Ingredients = (props) => {
             {mapIngredients}
         </ul>
         {props.ingredients.length >= 4 && <div className="get-recipe-container">
-            <div>
+            <div ref={props.ref}>
                 <h3>Ready for recipe?</h3>
                 <p>Generate a recipe from your list of ingredients.</p>
             </div>
