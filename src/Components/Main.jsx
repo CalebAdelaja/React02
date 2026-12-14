@@ -17,11 +17,13 @@ const Main = () => {
     // console.log(buttonRef)
     console.log(recipeSection)
     React.useEffect(() => {
+        inputRef.current.focus()
         if(recipe !== "" && recipeSection.current !== null){
             recipeSection.current.scrollIntoView({ behavior: "smooth" })
         }
-        
+        console.log(`Recipe section: ${recipeSection.current}`)
     }, [recipe])
+    
     function addIngredient(formData){
         const newIngredient = formData.get("ingredient")?.trim() 
 
